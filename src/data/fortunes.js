@@ -1,0 +1,2 @@
+const base={love:'Hãy mở lòng và lắng nghe những người quan trọng với bạn.',work:'Một bước tiến nhỏ, đều đặn sẽ tạo nên kết quả đáng kể.',finance:'Ưu tiên kế hoạch rõ ràng và cân nhắc trước các khoản chi.',health:'Duy trì nhịp nghỉ ngơi, vận động và chăm sóc bản thân.'};
+export const fortunes=Object.fromEntries(['Bạch Dương','Kim Ngưu','Song Tử','Cự Giải','Sư Tử','Xử Nữ','Thiên Bình','Bọ Cạp','Nhân Mã','Ma Kết','Bảo Bình','Song Ngư'].map((name,i)=>[name,{...base,luckyNumber:String((i*3+7)%10),luckyColor:['Xanh ngọc','Vàng','Tím','Bạc'][i%4]}]));

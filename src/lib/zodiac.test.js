@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest'; import {getZodiac,validateBirthDate} from './zodiac.js';
+describe('zodiac',()=>{it.each([[21,3,'Bạch Dương'],[20,4,'Kim Ngưu'],[21,6,'Cự Giải'],[20,1,'Bảo Bình'],[19,2,'Song Ngư'],[31,12,'Ma Kết']])('%s/%s',(d,m,n)=>expect(getZodiac(d,m).name).toBe(n));it('rejects invalid dates',()=>{expect(validateBirthDate(31,2)).toBeTruthy();expect(getZodiac('',3)).toBeNull()})});

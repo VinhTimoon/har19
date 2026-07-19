@@ -1,0 +1,3 @@
+import {render,screen} from '@testing-library/react'; import {ResultPanel} from './ResultPanel.jsx';
+test('empty state',()=>{render(<ResultPanel/>);expect(screen.getByText(/Nhập ngày/)).toBeInTheDocument()});
+test('renders six fortune groups and disclaimer',()=>{const f={love:'a',work:'b',finance:'c',health:'d',luckyNumber:'7',luckyColor:'Vàng'};render(<ResultPanel result={{name:'Bạch Dương',symbol:'♈',range:'21/03',fortune:f}}/>);expect(screen.getByText('Tình cảm')).toBeInTheDocument();expect(screen.getByText('Con số may mắn')).toBeInTheDocument();expect(screen.getByText(/giải trí\/tham khảo/)).toBeInTheDocument()});

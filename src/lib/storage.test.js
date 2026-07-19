@@ -1,0 +1,2 @@
+import {beforeEach,describe,it,expect} from 'vitest'; import {storage} from './storage.js';
+beforeEach(()=>localStorage.clear()); describe('storage',()=>{it('persists profile and history',()=>{storage.saveProfile({name:'An',day:'21',month:'3'});expect(storage.getProfile().name).toBe('An');storage.addHistory({id:1});expect(storage.getHistory()).toHaveLength(1);storage.removeHistory(1);expect(storage.getHistory()).toHaveLength(0)});it('handles corrupt data',()=>{localStorage.setItem('zodiac.history','bad');expect(storage.getHistory()).toEqual([])})});
